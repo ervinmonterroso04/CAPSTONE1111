@@ -1,11 +1,8 @@
 import pg from "pg";
-
-const options = { connectionString: process.env.DATABASE_URL };
-
-// Need SSL for external database connection
-if (process.env.NODE_ENV === "production") {
-  options.ssl = { rejectUnauthorized: false };
-}
-
-const db = new pg.Client(options);
+const db = new pg.Client({
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false,
+  },
+});
 export default db;
